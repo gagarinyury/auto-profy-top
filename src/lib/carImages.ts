@@ -53,16 +53,26 @@ const availableCarImages = new Set<string>([
   '/images/cars/volvo-c70-1.webp',
 ]);
 
+export function withBasePath(assetPath: string) {
+  const normalizedPath = assetPath.replace(/^\/+/, '');
+  const baseUrl = import.meta.env.BASE_URL || '/';
+  const normalizedBaseUrl = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+
+  return `${normalizedBaseUrl}${normalizedPath}`;
+}
+
 export function optimizeImagePath(imagePath: string) {
-  return imagePath.replace(/\.png$/i, '.webp');
+  const optimizedPath = imagePath.replace(/\.png$/i, '.webp');
+
+  return withBasePath(optimizedPath);
 }
 
 export function resolveCarImages(images: string[]) {
-  const optimizedImages = images.map(optimizeImagePath);
+  const optimizedImages = images.map((image) => image.replace(/\.png$/i, '.webp'));
   const fallbackImage = optimizedImages.find((image) => availableCarImages.has(image));
 
   if (!fallbackImage) {
-    return optimizedImages;
+    return optimizedImages.map(withBasePath);
   }
 
   return Array.from(
@@ -71,5 +81,5 @@ export function resolveCarImages(images: string[]) {
         availableCarImages.has(image) ? image : fallbackImage
       ))
     )
-  );
+  ).map(withBasePath);
 }
