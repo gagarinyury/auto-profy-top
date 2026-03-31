@@ -12,7 +12,8 @@ const vehicleLinks = [
   { href: '#fleet', label: 'fleet.filters.convertibles' },
   { href: '#fleet', label: 'fleet.filters.suvs' },
   { href: '#fleet', label: 'fleet.filters.sedans' },
-  { href: '#fleet', label: 'fleet.filters.vans' },
+  { href: '#fleet', label: 'fleet.filters.cargoVans' },
+  { href: '#fleet', label: 'fleet.filters.passengerVans' },
 ];
 
 const legalLinks = [

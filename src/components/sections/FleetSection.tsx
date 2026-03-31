@@ -15,19 +15,38 @@ const categories: { value: CarCategory | 'all'; label: string }[] = [
   { value: 'convertible', label: 'fleet.filters.convertibles' },
   { value: 'suv', label: 'fleet.filters.suvs' },
   { value: 'sedan', label: 'fleet.filters.sedans' },
-  { value: 'van', label: 'fleet.filters.vans' },
+  { value: 'cargoVan', label: 'fleet.filters.cargoVans' },
+  { value: 'passengerVan', label: 'fleet.filters.passengerVans' },
   { value: 'economy', label: 'fleet.filters.economy' },
   { value: 'scooter', label: 'fleet.filters.scooters' },
 ];
 
+const maxDailyPrice = Math.ceil(
+  Math.max(...cars.map((car) => car.pricing['1-3'])) / 50,
+) * 50;
+
+const defaultPriceRange: [number, number] = [0, maxDailyPrice];
+
 export function FleetSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const sectionRef = useRef<HTMLDivElement>(null);
   const [selectedCategory, setSelectedCategory] = useState<CarCategory | 'all'>('all');
-  const [priceRange, setPriceRange] = useState([0, 1000]);
+  const [priceRange, setPriceRange] = useState<[number, number]>(defaultPriceRange);
   const [filteredCars, setFilteredCars] = useState<Car[]>(() => (
     [...cars].sort((a, b) => b.pricing['1-3'] - a.pricing['1-3'])
   ));
+  const hasActiveFilters = selectedCategory !== 'all'
+    || priceRange[0] !== defaultPriceRange[0]
+    || priceRange[1] !== defaultPriceRange[1];
+
+  const formatPrice = (value: number) => new Intl.NumberFormat(
+    i18n.language === 'fr' ? 'fr-FR' : i18n.language === 'ru' ? 'ru-RU' : 'en-US',
+    {
+      style: 'currency',
+      currency: 'EUR',
+      maximumFractionDigits: 0,
+    },
+  ).format(value);
 
   useEffect(() => {
     const filtered = cars
@@ -118,58 +137,75 @@ export function FleetSection() {
     <section
       id="fleet"
       ref={sectionRef}
-      className="py-24 lg:py-32"
+      className="py-20 lg:py-24"
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mx-auto mb-14 max-w-3xl text-center">
-          <div className="eyebrow mb-5">
-            <span className="h-2 w-2 rounded-full bg-[#b18b5a]" />
-            {t('fleet.kicker')}
-          </div>
-          <h2 className="fleet-title font-display text-4xl font-semibold tracking-[-0.05em] text-[#221c18] sm:text-5xl lg:text-[3.7rem] mb-4">
-            {t('fleet.title')}
-          </h2>
-          <p className="fleet-subtitle text-lg text-[#6c635c] lg:text-xl">
-            {t('fleet.subtitle')}
-          </p>
-        </div>
-
-        {/* Filters */}
-        <div className="fleet-filter mb-12 rounded-[32px] border border-[#e5d7c6] bg-[rgba(255,250,244,0.76)] p-5 shadow-[0_18px_45px_rgba(43,29,12,0.05)] sm:p-6">
-          {/* Category Filter */}
-          <div className="mb-6 flex flex-wrap justify-center gap-2.5">
-            {categories.map((cat) => (
-              <Button
-                key={cat.value}
-                variant={selectedCategory === cat.value ? 'default' : 'outline'}
-                onClick={() => setSelectedCategory(cat.value)}
-                className={`rounded-full px-5 py-2 text-[13px] font-medium transition-all duration-300 ${
-                  selectedCategory === cat.value
-                    ? 'bg-[#1d1814] text-[#fffaf4] shadow-[0_12px_24px_rgba(37,24,12,0.12)] hover:bg-[#1d1814]'
-                    : 'border-[#e4d7c7] bg-[rgba(255,255,255,0.72)] text-[#665d56] hover:bg-white'
-                }`}
-              >
-                {t(cat.label)}
-              </Button>
-            ))}
-          </div>
-
-          {/* Price Filter */}
-          <div className="mx-auto max-w-md rounded-[26px] border border-[#eadfce] bg-[#fcf8f2] p-6">
-            <div className="flex justify-between items-center mb-4">
-              <span className="text-sm font-medium text-[#221c18]">{t('fleet.priceRange')}</span>
-              <span className="text-sm text-[#6c635c]">
-                €{priceRange[0]} - €{priceRange[1]}
-              </span>
+        <div className="mx-auto mb-10 max-w-5xl">
+          <div className="mb-7 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end">
+            <div>
+              <h2 className="fleet-title font-display text-4xl font-semibold tracking-[-0.05em] text-[#221c18] sm:text-5xl lg:text-[3.25rem]">
+                {t('fleet.title')}
+              </h2>
+              <p className="fleet-subtitle mt-3 max-w-2xl text-base leading-relaxed text-[#6c635c] lg:text-lg">
+                {t('fleet.subtitle')}
+              </p>
             </div>
-            <Slider
-              value={priceRange}
-              onValueChange={setPriceRange}
-              max={1000}
-              step={50}
-              className="w-full"
-            />
+
+            <div className="fleet-filter rounded-[28px] border border-[#e7dbc9] bg-[rgba(255,251,246,0.88)] p-4 shadow-[0_14px_40px_rgba(43,29,12,0.05)]">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9f8a73]">
+                    {t('fleet.priceRange')}
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-[#221c18]">
+                    {formatPrice(priceRange[0])} - {formatPrice(priceRange[1])}
+                  </p>
+                </div>
+                {hasActiveFilters && (
+                  <Button
+                    variant="ghost"
+                    onClick={() => {
+                      setSelectedCategory('all');
+                      setPriceRange(defaultPriceRange);
+                    }}
+                    className="h-auto rounded-full px-3 py-1.5 text-xs font-medium text-[#6c635c] hover:bg-[#f3ece3] hover:text-[#221c18]"
+                  >
+                    {t('fleet.clearFilters')}
+                  </Button>
+                )}
+              </div>
+              <Slider
+                value={priceRange}
+                onValueChange={(value) => setPriceRange(value as [number, number])}
+                max={maxDailyPrice}
+                step={50}
+                className="mt-4 w-full"
+              />
+            </div>
+          </div>
+
+          <div className="fleet-filter overflow-x-auto pb-2">
+            <div className="flex min-w-max gap-2.5">
+              {categories.map((cat) => (
+                <Button
+                  key={cat.value}
+                  variant={selectedCategory === cat.value ? 'default' : 'outline'}
+                  onClick={() => setSelectedCategory(cat.value)}
+                  className={`rounded-full px-5 py-2 text-[13px] font-medium transition-all duration-300 ${
+                    selectedCategory === cat.value
+                      ? 'bg-[#1d1814] text-[#fffaf4] shadow-[0_12px_24px_rgba(37,24,12,0.10)] hover:bg-[#1d1814]'
+                      : 'border-[#e4d7c7] bg-[rgba(255,255,255,0.7)] text-[#665d56] hover:border-[#d9c8b2] hover:bg-white'
+                  }`}
+                >
+                  {t(cat.label)}
+                </Button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-4 flex flex-col gap-2 text-sm text-[#7a6e64] sm:flex-row sm:items-center sm:justify-between">
+            <p>{t('fleet.results', { count: filteredCars.length })}</p>
+            <p>{t('fleet.sortedByPrice')}</p>
           </div>
         </div>
 
@@ -191,7 +227,7 @@ export function FleetSection() {
               variant="outline"
               onClick={() => {
                 setSelectedCategory('all');
-                setPriceRange([0, 1000]);
+                setPriceRange(defaultPriceRange);
               }}
               className="mt-4 rounded-full border-[#d9c3a5] bg-[rgba(255,250,244,0.72)] text-[#221c18] hover:bg-white"
             >

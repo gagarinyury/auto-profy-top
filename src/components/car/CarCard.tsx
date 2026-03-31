@@ -23,9 +23,20 @@ const categoryColors: Record<string, string> = {
   convertible: 'bg-[#f2e7d8] text-[#8d6b3f] ring-1 ring-[#e2d1bd]',
   suv: 'bg-[#f2e7d8] text-[#8d6b3f] ring-1 ring-[#e2d1bd]',
   sedan: 'bg-[#f2e7d8] text-[#8d6b3f] ring-1 ring-[#e2d1bd]',
-  van: 'bg-[#f2e7d8] text-[#8d6b3f] ring-1 ring-[#e2d1bd]',
+  cargoVan: 'bg-[#f2e7d8] text-[#8d6b3f] ring-1 ring-[#e2d1bd]',
+  passengerVan: 'bg-[#f2e7d8] text-[#8d6b3f] ring-1 ring-[#e2d1bd]',
   economy: 'bg-[#f2e7d8] text-[#8d6b3f] ring-1 ring-[#e2d1bd]',
   scooter: 'bg-[#f2e7d8] text-[#8d6b3f] ring-1 ring-[#e2d1bd]',
+};
+
+const categoryLabelKeys: Record<string, string> = {
+  convertible: 'fleet.filters.convertibles',
+  suv: 'fleet.filters.suvs',
+  sedan: 'fleet.filters.sedans',
+  cargoVan: 'fleet.filters.cargoVans',
+  passengerVan: 'fleet.filters.passengerVans',
+  economy: 'fleet.filters.economy',
+  scooter: 'fleet.filters.scooters',
 };
 
 const fuelIcons: Record<string, string> = {
@@ -117,7 +128,7 @@ export function CarCard({ car }: CarCardProps) {
             <Badge
               className={`absolute left-4 top-4 border-0 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] ${categoryColors[car.category]}`}
             >
-              {t(`fleet.filters.${car.category}s`)}
+              {t(categoryLabelKeys[car.category])}
             </Badge>
           </div>
 
@@ -224,7 +235,7 @@ export function CarCard({ car }: CarCardProps) {
           {/* Details */}
           <div>
             <Badge className={`${categoryColors[car.category]} border-0 mb-4`}>
-              {t(`fleet.filters.${car.category}s`)}
+              {t(categoryLabelKeys[car.category])}
             </Badge>
 
             {/* Year and Color */}

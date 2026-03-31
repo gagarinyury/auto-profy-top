@@ -7,7 +7,14 @@ export interface CarPricing {
   '1month'?: number;
 }
 
-export type CarCategory = 'convertible' | 'suv' | 'sedan' | 'van' | 'economy' | 'scooter';
+export type CarCategory =
+  | 'convertible'
+  | 'suv'
+  | 'sedan'
+  | 'cargoVan'
+  | 'passengerVan'
+  | 'economy'
+  | 'scooter';
 
 export interface Car {
   id: string;

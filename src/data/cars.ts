@@ -30,7 +30,7 @@ export const cars: Car[] = [
   {
     id: 'citroen-jumper',
     name: 'Citroën Jumper (12m²)',
-    category: 'van',
+    category: 'cargoVan',
     images: [
       '/images/cars/citroen-jumper-1.png',
       '/images/cars/citroen-jumper-2.png',
@@ -82,7 +82,7 @@ export const cars: Car[] = [
   {
     id: 'renault-trafic',
     name: 'Renault Trafic (Automatic)',
-    category: 'van',
+    category: 'passengerVan',
     images: [
       '/images/cars/renault-trafic-1.png',
       '/images/cars/renault-trafic-2.png',
@@ -212,7 +212,7 @@ export const cars: Car[] = [
   {
     id: 'mercedes-v300d-amg',
     name: 'Mercedes V 300d AMG 4MATIC Avantgarde Long',
-    category: 'van',
+    category: 'passengerVan',
     images: [
       '/images/cars/mercedes-v300d-1.png',
       '/images/cars/mercedes-v300d-2.png',
@@ -342,7 +342,7 @@ export const cars: Car[] = [
   {
     id: 'renault-master',
     name: 'Renault Master',
-    category: 'van',
+    category: 'cargoVan',
     images: [
       '/images/cars/renault-master-1.png',
       '/images/cars/renault-master-2.png',
