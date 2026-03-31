@@ -28,19 +28,19 @@ export function LanguageSwitcher() {
         <Button
           variant="ghost"
           size="sm"
-          className="flex items-center gap-1.5 text-[14px] font-medium text-[#1D1D1F] hover:text-[#0071E3] hover:bg-transparent"
+          className="flex items-center gap-1.5 rounded-full border border-[#e5d7c6] bg-[rgba(255,250,244,0.68)] px-3 text-[13px] font-medium text-[#4f4640] hover:bg-white hover:text-[#221c18]"
         >
           <Globe className="w-4 h-4" />
           <span className="hidden sm:inline">{currentLang.label}</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-[120px]">
+      <DropdownMenuContent align="end" className="min-w-[120px] rounded-2xl border-[#e5d7c6] bg-[#fffaf4]">
         {languages.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
             onClick={() => changeLanguage(lang.code)}
             className={`flex items-center gap-2 cursor-pointer ${
-              i18n.language === lang.code ? 'bg-[#0071E3]/10 text-[#0071E3]' : ''
+              i18n.language === lang.code ? 'bg-[#f1e7da] text-[#8d6b3f]' : ''
             }`}
           >
             <span>{lang.flag}</span>

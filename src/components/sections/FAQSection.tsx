@@ -8,6 +8,7 @@ import {
   AccordionTrigger,
 } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
+import { localizeFaqAnswer, localizeFaqQuestion } from '@/lib/contentLocalization';
 import { MessageCircle } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -15,7 +16,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 export function FAQSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -66,22 +67,22 @@ export function FAQSection() {
     <section
       id="faq"
       ref={sectionRef}
-      className="py-20 lg:py-32 bg-[#F5F5F7]"
+      className="py-20 lg:py-32"
     >
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-[1fr,1.5fr] gap-12 lg:gap-16">
           {/* Left Column - Title */}
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <h2 className="faq-title text-4xl sm:text-5xl font-semibold text-[#1D1D1F] tracking-tight mb-4">
+            <h2 className="faq-title font-display text-4xl sm:text-5xl font-semibold tracking-[-0.05em] text-[#221c18] mb-4">
               {t('faq.title')}
             </h2>
-            <p className="text-lg text-[#86868B] mb-6">
+            <p className="mb-6 text-lg text-[#6c635c]">
               {t('faq.subtitle')}
             </p>
             <Button
               onClick={scrollToContact}
               variant="outline"
-              className="rounded-full border-[#0071E3] text-[#0071E3] hover:bg-[#0071E3] hover:text-white"
+              className="rounded-full border-[#d9c3a5] bg-[rgba(255,250,244,0.72)] text-[#221c18] hover:bg-white"
             >
               <MessageCircle className="mr-2 w-4 h-4" />
               {t('faq.contact')}
@@ -95,13 +96,13 @@ export function FAQSection() {
                 <AccordionItem
                   key={faq.id}
                   value={faq.id}
-                  className="faq-accordion bg-white rounded-2xl px-6 border-0 shadow-sm data-[state=open]:shadow-md transition-shadow duration-300"
+                  className="faq-accordion rounded-[24px] border border-[#e5d7c6] bg-[rgba(255,251,246,0.86)] px-6 shadow-[0_14px_30px_rgba(42,27,12,0.04)] transition-shadow duration-300 data-[state=open]:shadow-[0_20px_36px_rgba(42,27,12,0.06)]"
                 >
-                  <AccordionTrigger className="text-left text-[16px] font-medium text-[#1D1D1F] hover:no-underline py-5 [&[data-state=open]>svg]:rotate-180">
-                    {faq.question}
+                  <AccordionTrigger className="py-5 text-left text-[16px] font-medium text-[#221c18] hover:no-underline [&[data-state=open]>svg]:rotate-180">
+                    {localizeFaqQuestion(faq.question, i18n.language)}
                   </AccordionTrigger>
-                  <AccordionContent className="text-[15px] text-[#86868B] leading-relaxed pb-5">
-                    {faq.answer}
+                  <AccordionContent className="pb-5 text-[15px] leading-relaxed text-[#6c635c]">
+                    {localizeFaqAnswer(faq.answer, i18n.language)}
                   </AccordionContent>
                 </AccordionItem>
               ))}

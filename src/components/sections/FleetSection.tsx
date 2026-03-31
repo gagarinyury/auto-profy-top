@@ -118,32 +118,36 @@ export function FleetSection() {
     <section
       id="fleet"
       ref={sectionRef}
-      className="py-20 lg:py-32 bg-[#F5F5F7]"
+      className="py-24 lg:py-32"
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="fleet-title text-4xl sm:text-5xl lg:text-[56px] font-semibold text-[#1D1D1F] tracking-tight mb-4">
+        <div className="mx-auto mb-14 max-w-3xl text-center">
+          <div className="eyebrow mb-5">
+            <span className="h-2 w-2 rounded-full bg-[#b18b5a]" />
+            {t('fleet.kicker')}
+          </div>
+          <h2 className="fleet-title font-display text-4xl font-semibold tracking-[-0.05em] text-[#221c18] sm:text-5xl lg:text-[3.7rem] mb-4">
             {t('fleet.title')}
           </h2>
-          <p className="fleet-subtitle text-lg lg:text-xl text-[#86868B]">
+          <p className="fleet-subtitle text-lg text-[#6c635c] lg:text-xl">
             {t('fleet.subtitle')}
           </p>
         </div>
 
         {/* Filters */}
-        <div className="fleet-filter mb-10">
+        <div className="fleet-filter mb-12 rounded-[32px] border border-[#e5d7c6] bg-[rgba(255,250,244,0.76)] p-5 shadow-[0_18px_45px_rgba(43,29,12,0.05)] sm:p-6">
           {/* Category Filter */}
-          <div className="flex flex-wrap justify-center gap-2 mb-6">
+          <div className="mb-6 flex flex-wrap justify-center gap-2.5">
             {categories.map((cat) => (
               <Button
                 key={cat.value}
                 variant={selectedCategory === cat.value ? 'default' : 'outline'}
                 onClick={() => setSelectedCategory(cat.value)}
-                className={`rounded-full px-5 py-2 text-[14px] font-medium transition-all duration-300 ${
+                className={`rounded-full px-5 py-2 text-[13px] font-medium transition-all duration-300 ${
                   selectedCategory === cat.value
-                    ? 'bg-[#1D1D1F] text-white hover:bg-[#333]'
-                    : 'border-[#1D1D1F]/20 text-[#1D1D1F] hover:bg-[#1D1D1F]/5'
+                    ? 'bg-[#1d1814] text-[#fffaf4] shadow-[0_12px_24px_rgba(37,24,12,0.12)] hover:bg-[#1d1814]'
+                    : 'border-[#e4d7c7] bg-[rgba(255,255,255,0.72)] text-[#665d56] hover:bg-white'
                 }`}
               >
                 {t(cat.label)}
@@ -152,10 +156,10 @@ export function FleetSection() {
           </div>
 
           {/* Price Filter */}
-          <div className="max-w-md mx-auto bg-white rounded-2xl p-6 shadow-sm">
+          <div className="mx-auto max-w-md rounded-[26px] border border-[#eadfce] bg-[#fcf8f2] p-6">
             <div className="flex justify-between items-center mb-4">
-              <span className="text-sm font-medium text-[#1D1D1F]">{t('fleet.priceRange')}</span>
-              <span className="text-sm text-[#86868B]">
+              <span className="text-sm font-medium text-[#221c18]">{t('fleet.priceRange')}</span>
+              <span className="text-sm text-[#6c635c]">
                 €{priceRange[0]} - €{priceRange[1]}
               </span>
             </div>
@@ -170,7 +174,7 @@ export function FleetSection() {
         </div>
 
         {/* Car Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredCars.map((car) => (
             <CarCard
               key={car.id}
@@ -182,16 +186,16 @@ export function FleetSection() {
         {/* No results */}
         {filteredCars.length === 0 && (
           <div className="text-center py-16">
-            <p className="text-lg text-[#86868B]">No vehicles found matching your criteria.</p>
+            <p className="text-lg text-[#6c635c]">{t('fleet.empty')}</p>
             <Button
               variant="outline"
               onClick={() => {
                 setSelectedCategory('all');
                 setPriceRange([0, 1000]);
               }}
-              className="mt-4 rounded-full"
+              className="mt-4 rounded-full border-[#d9c3a5] bg-[rgba(255,250,244,0.72)] text-[#221c18] hover:bg-white"
             >
-              Clear Filters
+              {t('fleet.clearFilters')}
             </Button>
           </div>
         )}

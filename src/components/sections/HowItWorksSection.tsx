@@ -11,25 +11,25 @@ const steps = [
     icon: Search,
     title: 'howItWorks.steps.step1.title',
     description: 'howItWorks.steps.step1.description',
-    color: '#0071E3',
+    color: '#8d6b3f',
   },
   {
     icon: Calendar,
     title: 'howItWorks.steps.step2.title',
     description: 'howItWorks.steps.step2.description',
-    color: '#34C759',
+    color: '#9a7d55',
   },
   {
     icon: CheckCircle,
     title: 'howItWorks.steps.step3.title',
     description: 'howItWorks.steps.step3.description',
-    color: '#D4AF37',
+    color: '#6f6458',
   },
   {
     icon: Car,
     title: 'howItWorks.steps.step4.title',
     description: 'howItWorks.steps.step4.description',
-    color: '#AF52DE',
+    color: '#b18b5a',
   },
 ];
 
@@ -111,15 +111,15 @@ export function HowItWorksSection() {
     <section
       id="how-it-works"
       ref={sectionRef}
-      className="py-20 lg:py-32 bg-white"
+      className="py-20 lg:py-32"
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="hiw-title text-4xl sm:text-5xl lg:text-[56px] font-semibold text-[#1D1D1F] tracking-tight mb-4">
+          <h2 className="hiw-title font-display text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.05em] text-[#221c18] mb-4">
             {t('howItWorks.title')}
           </h2>
-          <p className="hiw-subtitle text-lg lg:text-xl text-[#86868B]">
+          <p className="hiw-subtitle text-lg lg:text-xl text-[#6c635c]">
             {t('howItWorks.subtitle')}
           </p>
         </div>
@@ -127,34 +127,34 @@ export function HowItWorksSection() {
         {/* Steps */}
         <div className="hiw-steps relative">
           {/* Connector line (desktop only) */}
-          <div className="hidden lg:block absolute top-24 left-[12.5%] right-[12.5%] h-0.5 bg-[#E8E8ED]">
-            <div className="hiw-connector h-full bg-gradient-to-r from-[#0071E3] via-[#34C759] to-[#D4AF37] origin-left" />
+          <div className="absolute left-[12.5%] right-[12.5%] top-24 hidden h-px bg-[#e5d7c6] lg:block">
+            <div className="hiw-connector h-full origin-left bg-gradient-to-r from-[#d9c3a5] via-[#b18b5a] to-[#8d6b3f]" />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
             {steps.map((step, index) => (
               <div
                 key={index}
-                className="hiw-step relative flex flex-col items-center text-center"
+                className="hiw-step relative flex flex-col items-center rounded-[28px] border border-[#e5d7c6] bg-[rgba(255,251,246,0.82)] px-6 py-8 text-center shadow-[0_16px_34px_rgba(42,27,12,0.04)]"
               >
                 {/* Step Number */}
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 text-[120px] font-bold text-[#F5F5F7] leading-none -z-10 select-none">
+                <div className="absolute -top-4 left-1/2 -translate-x-1/2 select-none font-display text-[120px] font-semibold leading-none text-[#f3ebdf] -z-10">
                   {index + 1}
                 </div>
 
                 {/* Icon */}
                 <div
-                  className="w-20 h-20 rounded-3xl flex items-center justify-center mb-6 shadow-lg transition-transform duration-300 hover:scale-110"
+                  className="mb-6 flex h-20 w-20 items-center justify-center rounded-[26px] shadow-[0_12px_28px_rgba(42,27,12,0.08)] transition-transform duration-300 hover:scale-105"
                   style={{ backgroundColor: `${step.color}15` }}
                 >
                   <step.icon className="w-10 h-10" style={{ color: step.color }} />
                 </div>
 
                 {/* Content */}
-                <h3 className="text-xl font-semibold text-[#1D1D1F] mb-3">
+                <h3 className="mb-3 text-xl font-semibold text-[#221c18]">
                   {t(step.title)}
                 </h3>
-                <p className="text-[15px] text-[#86868B] leading-relaxed max-w-[240px]">
+                <p className="max-w-[240px] text-[15px] leading-relaxed text-[#6c635c]">
                   {t(step.description)}
                 </p>
               </div>

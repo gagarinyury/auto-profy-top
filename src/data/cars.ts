@@ -26,7 +26,6 @@ export const cars: Car[] = [
     deposit: 1000,
     description: 'Luxury convertible with Swarovski elements, W213 Cabriolet',
     features: ['Swarovski trim', 'Leather seats', 'GPS', 'Bluetooth', 'Climate control'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DWGznfpDCX8/',
   },
   {
     id: 'citroen-jumper',
@@ -53,7 +52,6 @@ export const cars: Car[] = [
     deposit: 800,
     description: 'Spacious cargo van X250 2nd gen, 12m² loading area',
     features: ['12m² cargo space', 'GPS', 'Parking sensors', 'Bluetooth'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DV8E9MDjLj8/',
   },
   {
     id: 'porsche-911-carrera-cabriolet',
@@ -80,7 +78,6 @@ export const cars: Car[] = [
     deposit: 2000,
     description: 'Iconic 991.1 sports car, ultimate driving experience',
     features: ['Sport seats', 'GPS', 'Bose sound', 'Climate control', 'Sport mode', 'PDK'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DRl6mvBjD3G/',
   },
   {
     id: 'renault-trafic',
@@ -107,7 +104,6 @@ export const cars: Car[] = [
     deposit: 800,
     description: '8-seater passenger van X82 Spacer, perfect for groups',
     features: ['8 seats', 'GPS', 'Rear AC', 'Bluetooth', 'Cruise control', 'Spacer trim'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DRVLEt3jCVZ/',
   },
   {
     id: 'range-rover-sport-autobiography',
@@ -134,7 +130,6 @@ export const cars: Car[] = [
     deposit: 2000,
     description: 'Premium 7-seater SUV L461 new generation, ultimate luxury',
     features: ['7 seats', 'Panoramic roof', 'Meridian sound', 'Air suspension', 'Massage seats', 'Autobiography trim'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DQ9rwERDL7P/',
   },
   {
     id: 'hongqi-h9',
@@ -161,7 +156,6 @@ export const cars: Car[] = [
     deposit: 1000,
     description: 'Chinese luxury electric sedan, 6 seats configuration',
     features: ['6 seats', 'Electric', 'Autopilot', 'Premium audio', 'Massage seats', 'LED light bar'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DQukZLtjOMi/',
   },
   {
     id: 'range-rover-vogue-autobiography',
@@ -188,7 +182,6 @@ export const cars: Car[] = [
     deposit: 2000,
     description: 'Full-size luxury SUV L460 new generation, iconic design',
     features: ['7 seats', 'Panoramic roof', 'Meridian sound', 'Air suspension', 'Rear entertainment', 'Autobiography trim'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DQsBUWejMUI/',
   },
   {
     id: 'mercedes-g500',
@@ -215,7 +208,6 @@ export const cars: Car[] = [
     deposit: 2500,
     description: 'Iconic G-Wagon W463A facelift, ultimate status symbol',
     features: ['Leather seats', 'Burmester sound', '3 diff locks', 'Sunroof', 'Ambient lighting', 'AMG styling'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DQpM9D1jKM-/',
   },
   {
     id: 'mercedes-v300d-amg',
@@ -242,7 +234,6 @@ export const cars: Car[] = [
     deposit: 1000,
     description: 'Luxury 7-seater van W447 facelift with AMG styling',
     features: ['7 seats', 'AMG styling', '4MATIC AWD', 'Leather seats', 'GPS', 'Long wheelbase'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DQmz7cQDD0W/',
   },
   {
     id: 'mercedes-slk350',
@@ -269,7 +260,6 @@ export const cars: Car[] = [
     deposit: 500,
     description: 'Compact roadster R172, perfect for coastal drives',
     features: ['Hardtop convertible', 'Leather seats', 'GPS', 'Bluetooth', 'Climate control', '7G-Tronic'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DPmA_PADDBL/',
   },
   {
     id: 'bmw-116',
@@ -296,7 +286,6 @@ export const cars: Car[] = [
     deposit: 400,
     description: 'Compact BMW hatchback F20 facelift, efficient and fun',
     features: ['iDrive', 'Bluetooth', 'Climate control', 'Parking sensors', 'Sport line'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DOwWxV0jBfj/',
   },
   {
     id: 'mini-countryman',
@@ -323,7 +312,6 @@ export const cars: Car[] = [
     deposit: 400,
     description: 'Stylish compact SUV F60 with Mini character',
     features: ['Panoramic roof', 'Bluetooth', 'GPS', 'Climate control', 'UK flag mirrors', 'Sport stripes'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DOVq1AXDO47/',
   },
   {
     id: 'jaguar-fpace-s',
@@ -350,7 +338,6 @@ export const cars: Car[] = [
     deposit: 1000,
     description: 'Sporty luxury SUV X761 with British elegance',
     features: ['Sport seats', 'Meridian sound', 'Panoramic roof', 'Adaptive cruise', 'AWD', 'S badge'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DORNLaZDDmj/',
   },
   {
     id: 'renault-master',
@@ -378,7 +365,6 @@ export const cars: Car[] = [
     mileageLimit: 200,
     description: 'Reliable cargo van X70 Phase 2 for moving and transport',
     features: ['Large cargo space', 'Bluetooth', 'Parking sensors', '200km/day limit'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DN_NGlZDOEK/',
   },
   {
     id: 'citroen-ds3',
@@ -405,7 +391,6 @@ export const cars: Car[] = [
     deposit: 200,
     description: 'Stylish French hatchback, compact and efficient',
     features: ['Bluetooth', 'Climate control', 'USB', 'DS styling', 'Floating roof'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DLkmRUOItTr/',
   },
   {
     id: 'citroen-ami',
@@ -432,7 +417,6 @@ export const cars: Car[] = [
     deposit: 100,
     description: 'Electric quadricycle, no license needed (14+ years)',
     features: ['Electric', 'No license required', 'Compact', 'Easy parking', 'USB charging', 'Red wheel accents'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DLFy1wqoOR6/',
   },
   {
     id: 'land-rover-discovery-4',
@@ -459,7 +443,6 @@ export const cars: Car[] = [
     deposit: 800,
     description: 'Rugged 7-seater SUV L319, perfect for adventures',
     features: ['7 seats', '4WD', 'Terrain Response', 'Panoramic roof', 'Tow hitch', 'Stepped roof'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DLDBV_zofVL/',
   },
   {
     id: 'mercedes-c220',
@@ -486,7 +469,6 @@ export const cars: Car[] = [
     deposit: 400,
     description: 'Elegant coupe W203 facelift, refined comfort',
     features: ['Leather seats', 'GPS', 'Bluetooth', 'Climate control', 'Cruise control', 'Coupé styling'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DK1vd_cI7wr/',
   },
   {
     id: 'peugeot-3008',
@@ -513,7 +495,6 @@ export const cars: Car[] = [
     deposit: 400,
     description: 'Modern compact SUV T84 facelift with French design',
     features: ['i-Cockpit', 'Panoramic roof', 'GPS', 'Bluetooth', 'Parking assist', 'LED claws'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DKutXkKMmBQ/',
   },
   {
     id: 'citroen-ds7-crossback',
@@ -540,7 +521,6 @@ export const cars: Car[] = [
     deposit: 500,
     description: 'Premium French SUV with distinctive style',
     features: ['DS Active Scan', 'Massage seats', 'Night Vision', 'Focal audio', 'Ambient lighting', 'DS wings'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DKutDK7s5Ey/',
   },
   {
     id: 'peugeot-208-gt',
@@ -567,7 +547,6 @@ export const cars: Car[] = [
     deposit: 300,
     description: 'Sporty compact hatchback A9 facelift with GT styling',
     features: ['i-Cockpit', 'GT styling', 'Bluetooth', 'Climate control', 'Parking sensors', 'Red accents'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DKPXFOBM5mS/',
   },
   {
     id: 'suzuki-sx4',
@@ -594,7 +573,6 @@ export const cars: Car[] = [
     deposit: 200,
     description: 'Reliable compact crossover GY 1st gen, great value',
     features: ['AWD', 'Bluetooth', 'GPS', 'Climate control', 'High ground clearance'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DJkA_DNMIV-/',
   },
   {
     id: 'bmw-x1',
@@ -621,7 +599,6 @@ export const cars: Car[] = [
     deposit: 500,
     description: 'Compact luxury SUV E84, versatile and stylish',
     features: ['iDrive', 'Panoramic roof', 'Bluetooth', 'Parking assist', 'AWD', 'XLine'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DJKIzzfs8xU/',
   },
   {
     id: 'audi-a5-cabriolet',
@@ -648,7 +625,6 @@ export const cars: Car[] = [
     deposit: 800,
     description: 'Elegant convertible B8 with S-Line sport styling',
     features: ['S-Line styling', 'Bang & Olufsen sound', 'Virtual cockpit', 'Heated seats', 'Drive select', 'Soft top'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DI1HSTXtcEc/',
   },
   {
     id: 'citroen-ds3-cabriolet',
@@ -675,7 +651,6 @@ export const cars: Car[] = [
     deposit: 300,
     description: 'Chic compact convertible, perfect for city and coast',
     features: ['Canvas roof', 'Bluetooth', 'Climate control', 'USB', 'DS styling', 'Floating roof'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DIER1eUo18N/',
   },
   {
     id: 'scooter-jm-50cc',
@@ -702,7 +677,6 @@ export const cars: Car[] = [
     deposit: 100,
     description: '50cc scooter, perfect for city exploration',
     features: ['50cc engine', 'Under-seat storage', 'Easy parking', 'Fuel efficient', 'Automatic'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DIEPHPGoMzl/',
   },
   {
     id: 'volvo-c70-cabriolet',
@@ -729,7 +703,6 @@ export const cars: Car[] = [
     deposit: 400,
     description: 'Swedish convertible M generation with hardtop, safe and stylish',
     features: ['Hardtop convertible', 'Leather seats', 'Premium sound', 'Climate control', 'Safety systems', 'Glass roof'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/DFYCxYws_ig/',
   },
   {
     id: 'bmw-216',
@@ -756,7 +729,6 @@ export const cars: Car[] = [
     deposit: 400,
     description: 'Compact MPV F46 with efficient engine and 7 seats',
     features: ['7 seats', 'iDrive', 'Bluetooth', 'Climate control', 'Parking sensors', 'Flexible seating'],
-    instagramUrl: 'https://www.instagram.com/rentcar_dieu_du_soleil/p/C9vA27AoyBh/',
   },
 ];
 

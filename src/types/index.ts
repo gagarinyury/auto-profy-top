@@ -24,7 +24,6 @@ export interface Car {
   mileageLimit?: number;
   description?: string;
   features?: string[];
-  instagramUrl?: string;
 }
 
 export interface BookingFormData {

@@ -11,16 +11,16 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F5F5F7;
+  background: #f0e7db;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #86868B;
+  background: #c8b49a;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #1D1D1F;
+  background: #9f8562;
 }
 
 /* Perspective for 3D effects */
@@ -77,9 +77,11 @@ html {
 
 /* Glassmorphism */
 .glass {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 250, 244, 0.82);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(229, 215, 198, 0.8);
+  box-shadow: 0 24px 50px rgba(42, 27, 12, 0.06);
 }
 
 /* Reduced motion */
@@ -96,23 +98,24 @@ html {
 
 /* Calendar custom styles */
 .rdp-day_selected {
-  background-color: #0071E3 !important;
+  background-color: #1d1814 !important;
 }
 
 .rdp-day_selected:hover {
-  background-color: #0077ED !important;
+  background-color: #2a231e !important;
 }
 
 /* Slider custom styles */
 [data-slot="slider-track"] {
-  background: #E8E8ED;
+  background: #e6d9ca;
 }
 
 [data-slot="slider-range"] {
-  background: #0071E3;
+  background: #1d1814;
 }
 
 [data-slot="slider-thumb"] {
-  background: #0071E3;
-  border-color: #0071E3;
+  background: #fffaf4;
+  border-color: #1d1814;
+  box-shadow: 0 0 0 3px rgba(177, 139, 90, 0.18);
 }

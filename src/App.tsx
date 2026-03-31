@@ -24,7 +24,7 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F5F5F7]">
+    <div className="site-shell min-h-screen">
       <Navbar scrolled={scrolled} />
       <main>
         <HeroSection />

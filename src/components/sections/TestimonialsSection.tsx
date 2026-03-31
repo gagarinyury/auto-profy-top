@@ -3,13 +3,14 @@ import { useTranslation } from 'react-i18next';
 import { testimonials } from '@/data/cars';
 import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { localizeTestimonialDate, localizeTestimonialQuote } from '@/lib/contentLocalization';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function TestimonialsSection() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const sectionRef = useRef<HTMLDivElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
@@ -83,15 +84,15 @@ export function TestimonialsSection() {
     <section
       id="testimonials"
       ref={sectionRef}
-      className="py-20 lg:py-32 bg-white overflow-hidden"
+      className="overflow-hidden py-20 lg:py-32"
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="testimonials-title text-4xl sm:text-5xl lg:text-[56px] font-semibold text-[#1D1D1F] tracking-tight mb-4">
+          <h2 className="testimonials-title font-display text-4xl sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.05em] text-[#221c18] mb-4">
             {t('testimonials.title')}
           </h2>
-          <p className="text-lg lg:text-xl text-[#86868B]">
+          <p className="text-lg lg:text-xl text-[#6c635c]">
             {t('testimonials.subtitle')}
           </p>
         </div>
@@ -108,6 +109,8 @@ export function TestimonialsSection() {
               const isCenter = testimonial.position === 0;
               const isLeft = testimonial.position === -1;
               const isRight = testimonial.position === 1;
+              const localizedQuote = localizeTestimonialQuote(testimonial.quote, i18n.language);
+              const localizedDate = localizeTestimonialDate(testimonial.date, i18n.language);
 
               return (
                 <div
@@ -125,9 +128,9 @@ export function TestimonialsSection() {
                     `,
                   }}
                 >
-                  <div className="bg-[#F5F5F7] rounded-3xl p-8 shadow-lg">
+                  <div className="rounded-[30px] border border-[#e5d7c6] bg-[rgba(255,251,246,0.86)] p-8 shadow-[0_20px_44px_rgba(42,27,12,0.06)]">
                     {/* Quote Icon */}
-                    <Quote className="w-10 h-10 text-[#0071E3]/20 mb-4" />
+                    <Quote className="mb-4 h-10 w-10 text-[#b18b5a]/30" />
 
                     {/* Rating */}
                     <div className="flex gap-1 mb-4">
@@ -136,27 +139,27 @@ export function TestimonialsSection() {
                           key={i}
                           className={`w-5 h-5 ${
                             i < testimonial.rating
-                              ? 'fill-[#D4AF37] text-[#D4AF37]'
-                              : 'text-[#E8E8ED]'
+                              ? 'fill-[#b18b5a] text-[#b18b5a]'
+                              : 'text-[#e6d9ca]'
                           }`}
                         />
                       ))}
                     </div>
 
                     {/* Quote */}
-                    <p className="text-[17px] text-[#1D1D1F] leading-relaxed mb-6">
-                      "{testimonial.quote}"
+                    <p className="mb-6 text-[17px] leading-relaxed text-[#221c18]">
+                      "{localizedQuote}"
                     </p>
 
                     {/* Author */}
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#0071E3] to-[#D4AF37] flex items-center justify-center text-white font-semibold text-lg">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#8d6b3f] to-[#d4bea0] text-lg font-semibold text-white">
                         {testimonial.name.charAt(0)}
                       </div>
                       <div>
-                        <p className="font-semibold text-[#1D1D1F]">{testimonial.name}</p>
-                        <p className="text-sm text-[#86868B]">
-                          {testimonial.carRented} • {testimonial.date}
+                        <p className="font-semibold text-[#221c18]">{testimonial.name}</p>
+                        <p className="text-sm text-[#6c635c]">
+                          {testimonial.carRented} • {localizedDate}
                         </p>
                       </div>
                     </div>
@@ -172,7 +175,7 @@ export function TestimonialsSection() {
               variant="outline"
               size="icon"
               onClick={goToPrev}
-              className="w-12 h-12 rounded-full border-[#E8E8ED] hover:bg-[#F5F5F7]"
+              className="h-12 w-12 rounded-full border-[#e5d7c6] bg-[rgba(255,251,246,0.82)] hover:bg-white"
             >
               <ChevronLeft className="w-5 h-5" />
             </Button>
@@ -188,8 +191,8 @@ export function TestimonialsSection() {
                   }}
                   className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
                     idx === currentIndex
-                      ? 'bg-[#0071E3] w-8'
-                      : 'bg-[#E8E8ED] hover:bg-[#86868B]'
+                      ? 'bg-[#8d6b3f] w-8'
+                      : 'bg-[#e6d9ca] hover:bg-[#c6b19a]'
                   }`}
                 />
               ))}
@@ -199,7 +202,7 @@ export function TestimonialsSection() {
               variant="outline"
               size="icon"
               onClick={goToNext}
-              className="w-12 h-12 rounded-full border-[#E8E8ED] hover:bg-[#F5F5F7]"
+              className="h-12 w-12 rounded-full border-[#e5d7c6] bg-[rgba(255,251,246,0.82)] hover:bg-white"
             >
               <ChevronRight className="w-5 h-5" />
             </Button>

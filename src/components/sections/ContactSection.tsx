@@ -73,12 +73,12 @@ export function ContactSection() {
     <section
       id="contact"
       ref={sectionRef}
-      className="py-20 lg:py-32 bg-white"
+      className="py-20 lg:py-32"
     >
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <h2 className="contact-title text-4xl sm:text-5xl font-semibold text-[#1D1D1F] tracking-tight mb-4">
+          <h2 className="contact-title font-display text-4xl sm:text-5xl font-semibold tracking-[-0.05em] text-[#221c18] mb-4">
             {t('contact.title')}
           </h2>
         </div>
@@ -89,14 +89,14 @@ export function ContactSection() {
             <a
               key={index}
               href={item.href}
-              className="contact-item flex items-center gap-4 p-6 bg-[#F5F5F7] rounded-2xl hover:bg-[#0071E3]/5 transition-colors duration-300 group"
+              className="contact-item group flex items-center gap-4 rounded-[26px] border border-[#e5d7c6] bg-[rgba(255,251,246,0.82)] p-6 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_16px_34px_rgba(42,27,12,0.06)]"
             >
-              <div className="w-14 h-14 rounded-xl bg-[#0071E3]/10 flex items-center justify-center group-hover:bg-[#0071E3] transition-colors duration-300">
-                <item.icon className="w-6 h-6 text-[#0071E3] group-hover:text-white transition-colors duration-300" />
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f2e7d8] transition-colors duration-300 group-hover:bg-[#221c18]">
+                <item.icon className="w-6 h-6 text-[#8d6b3f] transition-colors duration-300 group-hover:text-[#fffaf4]" />
               </div>
               <div>
-                <p className="text-sm text-[#86868B] mb-1">{t(item.label)}</p>
-                <p className="text-lg font-medium text-[#1D1D1F]">{item.value}</p>
+                <p className="mb-1 text-sm text-[#6c635c]">{t(item.label)}</p>
+                <p className="text-lg font-medium text-[#221c18]">{item.value}</p>
               </div>
             </a>
           ))}
@@ -104,18 +104,18 @@ export function ContactSection() {
 
         {/* Locations */}
         <div className="contact-item">
-          <h3 className="text-lg font-semibold text-[#1D1D1F] mb-4 flex items-center gap-2">
-            <MapPin className="w-5 h-5 text-[#0071E3]" />
+          <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-[#221c18]">
+            <MapPin className="w-5 h-5 text-[#8d6b3f]" />
             {t('contact.locations')}
           </h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {locations.map((loc, index) => (
               <div
                 key={index}
-                className="p-4 bg-[#F5F5F7] rounded-xl hover:shadow-md transition-shadow duration-300"
+                className="rounded-[22px] border border-[#e5d7c6] bg-[rgba(255,251,246,0.82)] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_16px_34px_rgba(42,27,12,0.06)]"
               >
-                <p className="font-medium text-[#1D1D1F]">{loc.name}</p>
-                <p className="text-sm text-[#86868B]">{loc.address}</p>
+                <p className="font-medium text-[#221c18]">{loc.name}</p>
+                <p className="text-sm text-[#6c635c]">{loc.address}</p>
               </div>
             ))}
           </div>

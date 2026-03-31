@@ -4,6 +4,18 @@
 
 @layer base {
   :root {
+    --page-bg: #f7f1e8;
+    --page-bg-soft: #fcf8f2;
+    --surface: #fffaf4;
+    --surface-strong: #fffdfa;
+    --line-soft: #efe4d6;
+    --line: #e5d7c6;
+    --line-strong: #d9c3a5;
+    --text-primary: #221c18;
+    --text-muted: #6c635c;
+    --ink: #1d1814;
+    --accent: #b18b5a;
+    --accent-strong: #8d6b3f;
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;
@@ -70,6 +82,41 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    background:
+      radial-gradient(circle at top left, rgba(255, 255, 255, 0.95) 0, rgba(255, 255, 255, 0) 36%),
+      radial-gradient(circle at 82% 14%, rgba(177, 139, 90, 0.1) 0, rgba(177, 139, 90, 0) 26%),
+      linear-gradient(180deg, var(--page-bg) 0%, #f4ede3 100%);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
+
+  ::selection {
+    background: rgba(177, 139, 90, 0.18);
+    color: var(--text-primary);
+  }
+}
+
+.font-display {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+.site-shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 250, 244, 0.72);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }

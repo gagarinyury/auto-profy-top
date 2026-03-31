@@ -89,7 +89,7 @@ export function BookingSection() {
     e.preventDefault();
     
     if (!selectedCar || !pickupDate || !returnDate || !pickupLocation || !name || !email || !phone) {
-      toast.error('Please fill in all required fields');
+      toast.error(t('booking.requiredError'));
       return;
     }
 
@@ -104,7 +104,7 @@ export function BookingSection() {
         customer_name: name,
         customer_email: email,
         customer_phone: phone,
-        message: message || 'No message',
+        message: message || t('booking.noMessage'),
         total_price: `€${totalPrice}`,
         days: numberOfDays,
         to_email: 'auto@profy.top',
@@ -151,53 +151,53 @@ export function BookingSection() {
     <section
       id="booking"
       ref={sectionRef}
-      className="py-20 lg:py-32 bg-[#F5F5F7]"
+      className="py-20 lg:py-32"
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Left - Featured Car Image */}
           <div className="booking-image relative hidden lg:block">
-            <div className="relative">
+            <div className="relative rounded-[34px] border border-[#e5d7c6] bg-[linear-gradient(180deg,rgba(255,253,249,0.95),rgba(243,232,219,0.84))] p-6 shadow-[0_26px_60px_rgba(42,27,12,0.07)]">
               <img
                 src={optimizeImagePath('/images/cars/range-rover-sport.png')}
-                alt="Featured Car"
+                alt={t('booking.imageAlt')}
                 loading="lazy"
                 decoding="async"
                 width={1536}
                 height={1024}
-                className="w-full max-w-lg mx-auto object-contain drop-shadow-2xl"
+                className="w-full max-w-lg mx-auto object-contain drop-shadow-[0_24px_42px_rgba(42,27,12,0.16)]"
               />
               
               {/* Badge */}
-              <div className="absolute top-8 left-8 bg-[#D4AF37] text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg">
-                Most Popular
+              <div className="absolute left-8 top-8 rounded-full border border-[#dcc5a4] bg-[rgba(255,250,244,0.92)] px-4 py-2 text-sm font-medium text-[#8d6b3f] shadow-[0_14px_28px_rgba(42,27,12,0.08)]">
+                {t('booking.featuredBadge')}
               </div>
             </div>
 
             {/* Decorative */}
-            <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-[#0071E3]/5 rounded-full blur-3xl -z-10" />
-            <div className="absolute -top-10 -right-10 w-64 h-64 bg-[#D4AF37]/5 rounded-full blur-3xl -z-10" />
+            <div className="absolute -bottom-10 -left-10 -z-10 h-64 w-64 rounded-full bg-[#ffffff]/55 blur-3xl" />
+            <div className="absolute -right-10 -top-10 -z-10 h-64 w-64 rounded-full bg-[#ead9c2]/55 blur-3xl" />
           </div>
 
           {/* Right - Booking Form */}
           <div className="booking-form">
-            <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl">
-              <h2 className="text-3xl sm:text-4xl font-semibold text-[#1D1D1F] mb-2">
+            <div className="rounded-[32px] border border-[#e5d7c6] bg-[rgba(255,253,249,0.88)] p-6 shadow-[0_24px_55px_rgba(42,27,12,0.06)] sm:p-8 lg:p-10">
+              <h2 className="font-display mb-2 text-3xl font-semibold tracking-[-0.04em] text-[#221c18] sm:text-4xl">
                 {t('booking.title')}
               </h2>
-              <p className="text-[#86868B] mb-8">
+              <p className="mb-8 text-[#6c635c]">
                 {t('booking.subtitle')}
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Car Selection */}
                 <div>
-                  <Label className="text-[14px] font-medium text-[#1D1D1F] mb-2 block">
+                  <Label className="mb-2 block text-[14px] font-medium text-[#221c18]">
                     {t('booking.selectCar')} *
                   </Label>
                   <Select value={selectedCar} onValueChange={setSelectedCar}>
-                    <SelectTrigger className="h-12 rounded-xl border-[#E8E8ED] focus:ring-[#0071E3]">
-                      <SelectValue placeholder="Select a car" />
+                    <SelectTrigger className="h-12 rounded-xl border-[#e5d7c6] bg-white/80 focus:ring-[#b18b5a]">
+                      <SelectValue placeholder={t('booking.placeholders.car')} />
                     </SelectTrigger>
                     <SelectContent>
                       {cars.map((car) => (
@@ -212,17 +212,17 @@ export function BookingSection() {
                 {/* Dates */}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label className="text-[14px] font-medium text-[#1D1D1F] mb-2 block">
+                    <Label className="mb-2 block text-[14px] font-medium text-[#221c18]">
                       {t('booking.pickupDate')} *
                     </Label>
                     <Popover>
                       <PopoverTrigger asChild>
                         <Button
                           variant="outline"
-                          className="w-full h-12 rounded-xl border-[#E8E8ED] justify-start text-left font-normal"
+                          className="h-12 w-full justify-start rounded-xl border-[#e5d7c6] bg-white/80 text-left font-normal hover:bg-white"
                         >
-                          <CalendarIcon className="mr-2 h-4 w-4 text-[#86868B]" />
-                          {pickupDate ? format(pickupDate, 'PP') : <span className="text-[#86868B]">Pick date</span>}
+                          <CalendarIcon className="mr-2 h-4 w-4 text-[#6c635c]" />
+                          {pickupDate ? format(pickupDate, 'PP') : <span className="text-[#6c635c]">{t('booking.placeholders.date')}</span>}
                         </Button>
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-0" align="start">
@@ -238,17 +238,17 @@ export function BookingSection() {
                   </div>
 
                   <div>
-                    <Label className="text-[14px] font-medium text-[#1D1D1F] mb-2 block">
+                    <Label className="mb-2 block text-[14px] font-medium text-[#221c18]">
                       {t('booking.returnDate')} *
                     </Label>
                     <Popover>
                       <PopoverTrigger asChild>
                         <Button
                           variant="outline"
-                          className="w-full h-12 rounded-xl border-[#E8E8ED] justify-start text-left font-normal"
+                          className="h-12 w-full justify-start rounded-xl border-[#e5d7c6] bg-white/80 text-left font-normal hover:bg-white"
                         >
-                          <CalendarIcon className="mr-2 h-4 w-4 text-[#86868B]" />
-                          {returnDate ? format(returnDate, 'PP') : <span className="text-[#86868B]">Pick date</span>}
+                          <CalendarIcon className="mr-2 h-4 w-4 text-[#6c635c]" />
+                          {returnDate ? format(returnDate, 'PP') : <span className="text-[#6c635c]">{t('booking.placeholders.date')}</span>}
                         </Button>
                       </PopoverTrigger>
                       <PopoverContent className="w-auto p-0" align="start">
@@ -266,12 +266,12 @@ export function BookingSection() {
 
                 {/* Location */}
                 <div>
-                  <Label className="text-[14px] font-medium text-[#1D1D1F] mb-2 block">
+                  <Label className="mb-2 block text-[14px] font-medium text-[#221c18]">
                     {t('booking.pickupLocation')} *
                   </Label>
                   <Select value={pickupLocation} onValueChange={setPickupLocation}>
-                    <SelectTrigger className="h-12 rounded-xl border-[#E8E8ED] focus:ring-[#0071E3]">
-                      <SelectValue placeholder="Select location" />
+                    <SelectTrigger className="h-12 rounded-xl border-[#e5d7c6] bg-white/80 focus:ring-[#b18b5a]">
+                      <SelectValue placeholder={t('booking.placeholders.location')} />
                     </SelectTrigger>
                     <SelectContent>
                       {locations.map((loc) => (
@@ -285,32 +285,32 @@ export function BookingSection() {
 
                 {/* Personal Info */}
                 <div>
-                  <Label className="text-[14px] font-medium text-[#1D1D1F] mb-2 block">
+                  <Label className="mb-2 block text-[14px] font-medium text-[#221c18]">
                     {t('booking.name')} *
                   </Label>
                   <Input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="John Doe"
-                    className="h-12 rounded-xl border-[#E8E8ED] focus:ring-[#0071E3]"
+                    placeholder={t('booking.placeholders.name')}
+                    className="h-12 rounded-xl border-[#e5d7c6] bg-white/80 focus:ring-[#b18b5a]"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label className="text-[14px] font-medium text-[#1D1D1F] mb-2 block">
+                    <Label className="mb-2 block text-[14px] font-medium text-[#221c18]">
                       {t('booking.email')} *
                     </Label>
                     <Input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="john@example.com"
-                      className="h-12 rounded-xl border-[#E8E8ED] focus:ring-[#0071E3]"
+                      placeholder={t('booking.placeholders.email')}
+                      className="h-12 rounded-xl border-[#e5d7c6] bg-white/80 focus:ring-[#b18b5a]"
                     />
                   </div>
                   <div>
-                    <Label className="text-[14px] font-medium text-[#1D1D1F] mb-2 block">
+                    <Label className="mb-2 block text-[14px] font-medium text-[#221c18]">
                       {t('booking.phone')} *
                     </Label>
                     <Input
@@ -318,39 +318,39 @@ export function BookingSection() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+33 7 55 20 97 58"
-                      className="h-12 rounded-xl border-[#E8E8ED] focus:ring-[#0071E3]"
+                      className="h-12 rounded-xl border-[#e5d7c6] bg-white/80 focus:ring-[#b18b5a]"
                     />
                   </div>
                 </div>
 
                 {/* Message */}
                 <div>
-                  <Label className="text-[14px] font-medium text-[#1D1D1F] mb-2 block">
+                  <Label className="mb-2 block text-[14px] font-medium text-[#221c18]">
                     {t('booking.message')}
                   </Label>
                   <Textarea
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Any special requests..."
-                    className="rounded-xl border-[#E8E8ED] focus:ring-[#0071E3] min-h-[80px]"
+                    placeholder={t('booking.placeholders.message')}
+                    className="min-h-[80px] rounded-xl border-[#e5d7c6] bg-white/80 focus:ring-[#b18b5a]"
                   />
                 </div>
 
                 {/* Price Summary */}
                 {totalPrice > 0 && (
-                  <div className="bg-[#F5F5F7] rounded-xl p-4">
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="text-sm text-[#86868B]">
+                  <div className="rounded-xl bg-[#f7efe5] p-4">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="text-sm text-[#6c635c]">
                         {numberOfDays} {t('booking.days')}
                       </span>
                       <span className="text-sm font-medium">€{Math.round(totalPrice / numberOfDays)}/day</span>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-[15px] font-medium text-[#1D1D1F]">{t('booking.total')}</span>
-                      <span className="text-2xl font-bold text-[#0071E3]">€{totalPrice}</span>
+                    <div className="flex items-center justify-between">
+                      <span className="text-[15px] font-medium text-[#221c18]">{t('booking.total')}</span>
+                      <span className="text-2xl font-bold text-[#8d6b3f]">€{totalPrice}</span>
                     </div>
                     {selectedCarData?.deposit && (
-                      <p className="text-xs text-[#86868B] mt-2">
+                      <p className="mt-2 text-xs text-[#6c635c]">
                         {t('booking.deposit')}: €{selectedCarData.deposit}
                       </p>
                     )}
@@ -361,12 +361,12 @@ export function BookingSection() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full h-14 bg-[#0071E3] hover:bg-[#0077ED] text-white rounded-xl text-[16px] font-medium transition-all duration-300 hover:shadow-lg disabled:opacity-50"
+                  className="h-14 w-full rounded-xl bg-[#1d1814] text-[16px] font-medium text-[#fffaf4] transition-all duration-300 hover:bg-[#17120f] hover:shadow-[0_16px_34px_rgba(37,24,12,0.14)] disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <>
                       <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                      Sending...
+                      {t('booking.sending')}
                     </>
                   ) : (
                     <>

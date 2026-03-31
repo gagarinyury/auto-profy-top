@@ -33,7 +33,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-[#1D1D1F] text-white py-16">
+    <footer className="bg-[#1f1a16] text-[#fffaf4] py-16">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 mb-12">
           {/* Brand */}
@@ -44,11 +44,11 @@ export function Footer() {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="text-xl font-semibold tracking-tight mb-4 block"
+              className="font-display mb-4 block text-[1.7rem] font-semibold tracking-[-0.05em]"
             >
               Auto.profy.top
             </a>
-            <p className="text-sm text-[#86868B] mb-6">
+            <p className="mb-6 text-sm text-[#b8afa5]">
               {t('footer.tagline')}
             </p>
             <LanguageSwitcher />
@@ -62,7 +62,7 @@ export function Footer() {
                 <li key={index}>
                   <button
                     onClick={() => scrollToSection(link.href)}
-                    className="text-sm text-[#86868B] hover:text-white transition-colors duration-200"
+                    className="text-sm text-[#b8afa5] transition-colors duration-200 hover:text-white"
                   >
                     {t(link.label)}
                   </button>
@@ -79,7 +79,7 @@ export function Footer() {
                 <li key={index}>
                   <button
                     onClick={() => scrollToSection(link.href)}
-                    className="text-sm text-[#86868B] hover:text-white transition-colors duration-200"
+                    className="text-sm text-[#b8afa5] transition-colors duration-200 hover:text-white"
                   >
                     {t(link.label)}
                   </button>
@@ -96,7 +96,7 @@ export function Footer() {
                 <li key={index}>
                   <button
                     onClick={() => scrollToSection(link.href)}
-                    className="text-sm text-[#86868B] hover:text-white transition-colors duration-200"
+                    className="text-sm text-[#b8afa5] transition-colors duration-200 hover:text-white"
                   >
                     {t(link.label)}
                   </button>
@@ -107,20 +107,20 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-[#86868B]">
-            © 2025 Dieu du Soleil. {t('footer.rights')}
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
+          <p className="text-sm text-[#b8afa5]">
+            © 2026 Auto.profy.top. {t('footer.rights')}
           </p>
           <div className="flex items-center gap-6">
             <a
               href="tel:+33755209758"
-              className="text-sm text-[#86868B] hover:text-white transition-colors"
+              className="text-sm text-[#b8afa5] transition-colors hover:text-white"
             >
               +33 7 55 20 97 58
             </a>
             <a
               href="mailto:auto@profy.top"
-              className="text-sm text-[#86868B] hover:text-white transition-colors"
+              className="text-sm text-[#b8afa5] transition-colors hover:text-white"
             >
               auto@profy.top
             </a>
